@@ -18,7 +18,7 @@ const publicItems = [
   },
   {
     _id:'public-2',
-    title: 'Próbáld kia pomodoro időzítőt is',
+    title: 'Próbáld ki a pomodoro időzítőt is!',
     description: ' kattints bármelyik kártyára alul',
     completed: false,
   }
@@ -110,6 +110,8 @@ const Home = () => {
     };
 
     try{  
+
+      if (!user?._id) return;
       // const response= await axios.post('/newitem', newItem);
       const response = await axios.post('https://minimalist-todo-pomodoro-app-backend.onrender.com/api/items/newitem', newItem);
       console.log(response.data)
@@ -123,7 +125,7 @@ const Home = () => {
   async function deleteItem(id) {
     try {
       // const response = await axios.delete('/delete/' + id);
-      const response = await axios.delete('https://minimalist-todo-pomodoro-app-backend.onrender.com/api/items/delete/' + id);
+      const response = await axios.delete('https://minimalist-todo-pomodoro-app-backend.onrender.com/api/items/delete/' + id, { data: {userId: user._id}});
       console.log(response.data);
       setItems(prevItems => prevItems.filter(i=> id !== i._id))
     }catch (error) {
@@ -169,7 +171,7 @@ async function cancelUpdate(id) {
 async function toggleComplete(id, currentStatus) {
   try {
     // const response = await axios.put('/update/' 
-    const response = await axios.put('https://minimalist-todo-pomodoro-app-backend.onrender.com/update/'
+    const response = await axios.put('https://minimalist-todo-pomodoro-app-backend.onrender.com/api/items/update/'
       + id, {
       completed: !currentStatus,
       userId: user._id
